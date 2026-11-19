@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+streamlit
+requests
+python-multipart
+pydantic-settings
+chromadb
+sentence-transformers
+rank_bm25
+numpy
+python-dotenv
+groq
+openai
+tiktoken
+pypdf
+beautifulsoup4
