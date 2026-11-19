@@ -1,7 +1,11 @@
 
 import os
+import json
+from textwrap import dedent
+
 import requests
 import streamlit as st
+
 
 # =========================================================
 # CONFIGURATION
@@ -67,6 +71,7 @@ html, body, [class*="css"] {
     max-width: 100%;
 }
 
+
 /* ---------------- SIDEBAR ---------------- */
 
 [data-testid="stSidebar"] {
@@ -83,6 +88,7 @@ html, body, [class*="css"] {
 [data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
     gap: 0.65rem;
 }
+
 
 /* ---------------- BRAND ---------------- */
 
@@ -105,6 +111,7 @@ html, body, [class*="css"] {
     margin-top: 3px;
 }
 
+
 /* ---------------- SECTION HEADINGS ---------------- */
 
 .section-heading {
@@ -116,6 +123,7 @@ html, body, [class*="css"] {
     margin-top: 0.6rem;
     margin-bottom: 0.2rem;
 }
+
 
 /* ---------------- SIDEBAR INPUTS ---------------- */
 
@@ -136,6 +144,7 @@ html, body, [class*="css"] {
     color: #555560 !important;
 }
 
+
 /* ---------------- UPLOAD AREA ---------------- */
 
 [data-testid="stFileUploader"] {
@@ -148,6 +157,7 @@ html, body, [class*="css"] {
 [data-testid="stFileUploader"]:hover {
     border-color: var(--primary);
 }
+
 
 /* ---------------- BUTTONS ---------------- */
 
@@ -177,6 +187,7 @@ html, body, [class*="css"] {
     background: var(--primary-dark);
     color: white;
 }
+
 
 /* ---------------- MAIN HEADER ---------------- */
 
@@ -212,42 +223,173 @@ html, body, [class*="css"] {
     margin-right: 5px;
 }
 
-/* ---------------- WELCOME SCREEN ---------------- */
+
+/* =========================================
+   ANIMATED PODCAST WELCOME SCREEN
+========================================= */
 
 .welcome-container {
-    min-height: 62vh;
+    min-height: 55vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
+    padding: 2rem 1rem;
 }
 
-.welcome-icon {
+.podcast-orb-wrapper {
+    width: 190px;
+    height: 190px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.podcast-orb {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 35% 30%,
+        #c1b5ff,
+        #7062c9 48%,
+        #40338e 100%
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
     font-size: 3.2rem;
-    margin-bottom: 0.8rem;
+
+    position: relative;
+    z-index: 2;
+
+    box-shadow:
+        0 0 25px rgba(112, 98, 201, 0.45),
+        0 0 55px rgba(112, 98, 201, 0.2);
+
+    animation:
+        floatOrb 3s ease-in-out infinite,
+        pulseOrb 2.5s ease-in-out infinite;
+}
+
+.podcast-orb::before,
+.podcast-orb::after {
+    content: "";
+    position: absolute;
+    width: 145px;
+    height: 145px;
+    border: 2px solid rgba(112, 98, 201, 0.45);
+    border-radius: 50%;
+    animation: ripple 3s ease-out infinite;
+}
+
+.podcast-orb::after {
+    animation-delay: 1.5s;
+}
+
+@keyframes floatOrb {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-14px);
+    }
+}
+
+@keyframes pulseOrb {
+    0%, 100% {
+        box-shadow: 0 0 25px rgba(112, 98, 201, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 50px rgba(112, 98, 201, 0.75);
+    }
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1.6);
+        opacity: 0;
+    }
+}
+
+
+/* ---------------- WELCOME TEXT ---------------- */
+
+.welcome-badge {
+    display: inline-block;
+    background: #eeebff;
+    color: #6656bd;
+    padding: 7px 15px;
+    border-radius: 30px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
 }
 
 .welcome-title {
-    font-size: 1.25rem;
-    font-weight: 750;
-    color: #55555e;
-    margin-bottom: 0.5rem;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #353344;
+    margin-bottom: 0.6rem;
 }
 
 .welcome-description {
-    font-size: 0.85rem;
+    max-width: 570px;
+    font-size: 0.9rem;
+    line-height: 1.8;
     color: var(--muted);
 }
+
+.welcome-features {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 1.5rem;
+}
+
+.welcome-feature {
+    display: inline-block;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 15px;
+    font-size: 0.78rem;
+    color: #555560;
+    transition: all 0.2s ease;
+}
+
+.welcome-feature:hover {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+}
+
 
 /* ---------------- SUGGESTIONS ---------------- */
 
 .suggestion-label {
     text-align: center;
     font-size: 0.78rem;
+    font-weight: 600;
     color: var(--muted);
-    margin: 1rem 0 0.5rem 0;
+    margin: 1.2rem 0 0.6rem 0;
+    letter-spacing: 0.5px;
 }
+
 
 /* ---------------- CHAT MESSAGES ---------------- */
 
@@ -263,6 +405,7 @@ html, body, [class*="css"] {
     border-color: #e8e5fa;
 }
 
+
 /* ---------------- CHAT INPUT ---------------- */
 
 [data-testid="stChatInput"] {
@@ -275,6 +418,7 @@ html, body, [class*="css"] {
 [data-testid="stChatInput"]:focus-within {
     border-color: var(--primary);
 }
+
 
 /* ---------------- SOURCE CARDS ---------------- */
 
@@ -308,11 +452,13 @@ html, body, [class*="css"] {
     color: var(--primary);
 }
 
+
 /* ---------------- DIVIDERS ---------------- */
 
 hr {
     border-color: var(--border);
 }
+
 
 /* ---------------- RESPONSIVENESS ---------------- */
 
@@ -328,9 +474,33 @@ hr {
     }
 
     .welcome-title {
-        font-size: 1.05rem;
+        font-size: 1.35rem;
     }
 
+    .podcast-orb-wrapper {
+        width: 155px;
+        height: 155px;
+    }
+
+    .podcast-orb {
+        width: 105px;
+        height: 105px;
+        font-size: 2.7rem;
+    }
+
+    .podcast-orb::before,
+    .podcast-orb::after {
+        width: 125px;
+        height: 125px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .podcast-orb,
+    .podcast-orb::before,
+    .podcast-orb::after {
+        animation: none;
+    }
 }
 
 </style>
@@ -407,6 +577,7 @@ def api_post(path, headers, payload=None, files=None, data=None):
 
 
 def api_post_stream(path, headers, payload):
+
     return requests.post(
         f"{API_URL}{path}",
         headers=headers,
@@ -535,6 +706,9 @@ with st.sidebar:
 
             st.rerun()
 
+
+    # WEB URL INGESTION
+
     web_url = st.text_input(
         "Or ingest a web URL",
         placeholder="https://example.com/article"
@@ -545,6 +719,7 @@ with st.sidebar:
         use_container_width=True,
         disabled=not web_url.strip()
     ):
+
         result, error = api_post(
             "/ingest",
             headers,
@@ -552,12 +727,16 @@ with st.sidebar:
         )
 
         if error:
+
             st.error(error)
+
         else:
+
             st.success(
                 f"{result.get('source', 'web page')} · "
                 f"{result.get('chunks', 0)} chunks"
             )
+
             st.rerun()
 
 
@@ -607,6 +786,7 @@ with st.sidebar:
                     )
 
                     st.rerun()
+
 
         for source in st.session_state.search_results:
 
@@ -675,7 +855,11 @@ with col1:
 
     st.markdown("## Chat with your Transcripts")
     st.caption("Upload transcripts to get started")
-    st.caption("🟢 Ready to chat")
+
+    if is_online:
+        st.caption("🟢 Backend connected")
+    else:
+        st.caption("🔴 Backend disconnected")
 
 with col2:
 
@@ -701,6 +885,7 @@ with col2:
         st.session_state.session_id = None
         st.session_state.messages = []
         st.session_state.sources = []
+        st.session_state.pending_prompt = None
 
         st.rerun()
 
@@ -719,13 +904,57 @@ if not is_online:
 
 if not st.session_state.messages:
 
-    st.markdown("<br>", unsafe_allow_html=True)
-    st.markdown("### 🎙️ Ask anything across your transcripts")
-    st.write(
-        "Explore conversations, discover insights, "
-        "and retrieve information from your podcasts."
+    st.html(dedent("""
+    <div class="welcome-container">
+
+        <div class="podcast-orb-wrapper">
+
+            <div class="podcast-orb">
+                🎙️
+            </div>
+
+        </div>
+
+        <div class="welcome-badge">
+            ✨ YOUR AI PODCAST ASSISTANT
+        </div>
+
+        <div class="welcome-title">
+            Welcome to Podcast RAG
+        </div>
+
+        <div class="welcome-description">
+            Your conversations, made searchable and intelligent.
+            Ask questions, discover hidden insights, and explore
+            information across all your podcast transcripts.
+        </div>
+
+        <div class="welcome-features">
+
+            <span class="welcome-feature">
+                🎧 Podcast Intelligence
+            </span>
+
+            <span class="welcome-feature">
+                🔎 Smart Search
+            </span>
+
+            <span class="welcome-feature">
+                🤖 AI-Powered Answers
+            </span>
+
+        </div>
+
+    </div>
+    """))
+
+
+    st.markdown(
+        "<div class='suggestion-label'>"
+        "GET STARTED — TRY ASKING"
+        "</div>",
+        unsafe_allow_html=True
     )
-    st.markdown("**Try asking one of these questions**")
 
     suggestions = [
         "What are the main themes discussed?",
@@ -759,7 +988,16 @@ if not st.session_state.messages:
 
 for message in st.session_state.messages:
 
-    with st.chat_message(message["role"]):
+    avatar = (
+        "🧑‍💻"
+        if message["role"] == "user"
+        else "🎙️"
+    )
+
+    with st.chat_message(
+        message["role"],
+        avatar=avatar
+    ):
 
         st.markdown(message["content"])
 
@@ -790,27 +1028,38 @@ if prompt:
         "content": prompt
     })
 
-    with st.chat_message("user"):
+    with st.chat_message(
+        "user",
+        avatar="🧑‍💻"
+    ):
 
         st.markdown(prompt)
 
 
     if not provider_key:
 
-        with st.chat_message("assistant"):
+        with st.chat_message(
+            "assistant",
+            avatar="🎙️"
+        ):
 
             st.warning(
                 "Please enter your LLM API key "
                 "in the sidebar."
             )
 
+
     elif not is_online:
 
-        with st.chat_message("assistant"):
+        with st.chat_message(
+            "assistant",
+            avatar="🎙️"
+        ):
 
             st.error(
                 "Cannot connect to the FastAPI backend."
             )
+
 
     else:
 
@@ -827,53 +1076,103 @@ if prompt:
             "top_k": 5
         }
 
-        with st.chat_message("assistant"):
+        with st.chat_message(
+            "assistant",
+            avatar="🎙️"
+        ):
 
             answer_placeholder = st.empty()
             streamed_answer = ""
 
             try:
+
                 response = api_post_stream(
                     "/chat/stream",
                     headers,
                     payload,
                 )
+
                 response.raise_for_status()
 
-                for raw_line in response.iter_lines(decode_unicode=True):
-                    if not raw_line or not raw_line.startswith("data:"):
+                for raw_line in response.iter_lines(
+                    decode_unicode=True
+                ):
+
+                    if (
+                        not raw_line
+                        or not raw_line.startswith("data:")
+                    ):
                         continue
 
-                    import json
+                    event = json.loads(
+                        raw_line.removeprefix("data:").strip()
+                    )
 
-                    event = json.loads(raw_line.removeprefix("data:").strip())
                     event_type = event.get("type")
 
+
                     if event_type == "meta":
-                        st.session_state.session_id = event.get("session_id")
-                        st.session_state.sources = event.get("sources", [])
+
+                        st.session_state.session_id = (
+                            event.get("session_id")
+                        )
+
+                        st.session_state.sources = (
+                            event.get("sources", [])
+                        )
+
 
                     elif event_type == "token":
+
                         streamed_answer += event.get("text", "")
-                        answer_placeholder.markdown(streamed_answer + "▌")
+
+                        answer_placeholder.markdown(
+                            streamed_answer + "▌"
+                        )
+
 
                     elif event_type == "error":
-                        st.error(event.get("text", "Streaming failed."))
+
+                        st.error(
+                            event.get(
+                                "text",
+                                "Streaming failed."
+                            )
+                        )
+
 
                     elif event_type == "done":
+
                         break
 
-                answer_placeholder.markdown(streamed_answer)
+
+                answer_placeholder.markdown(
+                    streamed_answer
+                )
 
                 if streamed_answer:
+
                     st.session_state.messages.append({
                         "role": "assistant",
                         "content": streamed_answer,
                     })
 
+
             except requests.RequestException as exc:
-                detail = exc.response.text if exc.response is not None else str(exc)
+
+                detail = (
+                    exc.response.text
+                    if exc.response is not None
+                    else str(exc)
+                )
+
                 st.error(detail)
+
+            except (ValueError, KeyError) as exc:
+
+                st.error(
+                    f"Invalid response received from the API: {exc}"
+                )
 
 
 # =========================================================

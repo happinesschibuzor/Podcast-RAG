@@ -19,7 +19,7 @@ Podcast RAG is a local retrieval-augmented generation application for searching 
 
 ```text
 FastAPI/
-├── __pycache__/app/
+├── app/
 │   ├── main.py
 │   ├── config.py
 │   ├── dependencies.py
@@ -39,7 +39,7 @@ FastAPI/
 └── .env.example
 ```
 
-The existing application package is located under `__pycache__/app`. It should be moved to a top-level `app/` directory in a future cleanup because `__pycache__` is normally generated cache content.
+The application package is located at `app/`, so it is included in Git and imports normally.
 
 ## API endpoints
 
@@ -87,7 +87,6 @@ OPENAI_API_KEY=your-openai-key
 ### 4. Start FastAPI
 
 ```powershell
-$env:PYTHONPATH="__pycache__"
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
@@ -124,7 +123,7 @@ Enter the same key in the Streamlit sidebar.
 ## Running tests
 
 ```powershell
-python -m pytest -q __pycache__/app/tests
+python -m pytest -q app/tests
 ```
 
 ## Git setup

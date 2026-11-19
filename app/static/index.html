@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Podcast RAG API</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #111827;
+      color: #f9fafb;
+    }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+    }
+    main {
+      width: min(560px, calc(100% - 32px));
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 8vw, 48px);
+    }
+    p {
+      margin: 0 0 24px;
+      color: #cbd5e1;
+    }
+    nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    a {
+      color: #111827;
+      background: #22c55e;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Podcast RAG API</h1>
+    <p>Upload sources, retrieve relevant excerpts, and generate grounded answers.</p>
+    <nav>
+      <a href="/docs">API documentation</a>
+      <a href="/health">Health check</a>
+    </nav>
+  </main>
+</body>
+</html>
