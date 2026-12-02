@@ -51,6 +51,22 @@ The application package is located at `app/`, so it is included in Git and impor
 | POST | `/chat` | Generate a sourced answer with conversation memory |
 | DELETE | `/chat/{session_id}` | Clear a chat session |
 
+## Run with Docker Compose
+
+Copy `.env.example` to `.env` in the project root and set `API_KEY` to a
+private value. Add `GROQ_API_KEY` or `OPENAI_API_KEY` if you want to use those
+providers. Then build and start both services:
+
+```powershell
+Copy-Item .env.example .env
+docker compose up --build
+```
+
+Open the Streamlit app at `http://localhost:8501` or the API docs at
+`http://localhost:8000/docs`. Compose keeps the RAG data and downloaded model
+cache in named volumes. Stop the services with `docker compose down`; the
+volumes remain available for the next start.
+
 ## Setup
 
 ### 1. Create and activate a virtual environment
